@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Language chooser</title>
+  <style>
+    body { font-family: Arial, sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; background:#f6f7fb; }
+    .card { background:white; padding:24px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); text-align:center; width:320px; }
+    button { margin:8px; padding:10px 16px; border-radius:8px; border:1px solid #ddd; cursor:pointer; }
+    #message { margin-top:16px; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>English or Spanish?</h2>
+    <div>
+      <button id="btn-en">English</button>
+      <button id="btn-es">Spanish</button>
+    </div>
+
+    <div id="message" aria-live="polite"></div>
+
+    <p style="font-size:12px;color:#666;margin-top:12px;">
+      Tip: រេីសយកមួយណាក៏បាន by Mony.
+    </p>
+  </div>
+
+  <!-- Hidden audio element -->
+  <audio id="audio" src="download.mp3"></audio>
+
+  <script>
+    const messages = {
+      en: "Whoever moves first is gay.",
+      es: "Quien se mueva primero es gay."
+    };
+
+    const msgEl = document.getElementById("message");
+    const audioEl = document.getElementById("audio");
+
+    function playAudioAndShowMessage(lang) {
+      msgEl.textContent = messages[lang];
+      audioEl.currentTime = 0; // restart audio from beginning
+      audioEl.play();
+    }
+
+    document.getElementById("btn-en").addEventListener("click", () => {
+      playAudioAndShowMessage("en");
+    });
+
+    document.getElementById("btn-es").addEventListener("click", () => {    
+      playAudioAndShowMessage("es");
+    });
+  </script>
+</body>
+</html
